@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIPLAB - Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cart.css">
+<style>
+  .page-banner { background:#111;color:#fff;text-align:center;padding:48px 20px;letter-spacing:3px;font-size:13px; }
+  .page-banner h1 { font-size:32px;font-weight:600;margin-bottom:8px; }
+  .contact-wrap {
+    display:grid; grid-template-columns:1fr 1fr; gap:80px;
+    max-width:900px; margin:auto; padding:80px 20px;
+    align-items:start;
+  }
+  .contact-info h2 { font-size:18px; font-weight:600; letter-spacing:2px; margin-bottom:24px; }
+  .contact-info-item { margin-bottom:24px; }
+  .contact-info-item label { display:block; font-size:10px; letter-spacing:2px; color:#aaa; margin-bottom:6px; }
+  .contact-info-item p { font-size:14px; color:#333; }
+  .contact-form h2 { font-size:18px; font-weight:600; letter-spacing:2px; margin-bottom:24px; }
+  .contact-form .contact { max-width:100%; }
+  textarea {
+    padding:10px; border:1px solid #ddd;
+    font-size:13px; resize:vertical; min-height:100px;
+    font-family:"Inter",sans-serif; width:100%;
+  }
+  textarea:focus { outline:none; border-color:#111; }
+  input:focus { outline:none; border-color:#111; }
+  .success-msg {
+    display:none; padding:12px;
+    background:#f0f8f0; border:1px solid #cde;
+    font-size:13px; color:#2d6a2d; text-align:center;
+    letter-spacing:1px;
+  }
+  .social-links { display:flex; gap:16px; margin-top:30px; }
+  .social-links a {
+    font-size:11px; letter-spacing:2px; color:#555;
+    text-decoration:none; border-bottom:1px solid #ddd;
+    padding-bottom:2px; transition:color 0.2s, border-color 0.2s;
+  }
+  .social-links a:hover { color:#111; border-color:#111; }
+  @media(max-width:768px) {
+    .contact-wrap { grid-template-columns:1fr; gap:40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+  DRIPLAB NAVBAR — Dán vào tất cả trang, thay nav-active đúng trang
+  Cần: style.css + cart.css + driplab.css + script.js
+  ============================================================ -->
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">DRIPLAB</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="category.html">Category</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <!-- SEARCH -->
+      <div class="nav-icon" onclick="openSearch()" title="Tìm kiếm">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <!-- LOGIN -->
+      <div class="nav-icon login-wrap" id="loginWrap" onclick="handleLoginClick()" title="Tài khoản" style="position:relative;">
+        <span id="loginIconInner">🔑</span>
+        <span id="loginDot" style="display:none;position:absolute;top:-3px;right:-3px;width:7px;height:7px;background:#2d5a3d;border-radius:50%;"></span>
+        <!-- USER DROPDOWN -->
+        <div id="userMenu" style="display:none;position:absolute;top:calc(100% + 10px);right:0;background:#fff;border:1px solid #eee;min-width:180px;z-index:3000;box-shadow:0 8px 24px rgba(0,0,0,.08);">
+          <div id="userMenuHeader" style="padding:14px 16px;border-bottom:1px solid #f0f0f0;font-size:12px;color:#333;font-weight:500;">Tài khoản</div>
+          <a href="#" style="display:block;padding:10px 16px;font-size:11px;letter-spacing:1.5px;color:#555;text-decoration:none;" onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background=''">Đơn hàng của tôi</a>
+          <a href="#" style="display:block;padding:10px 16px;font-size:11px;letter-spacing:1.5px;color:#555;text-decoration:none;" onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background=''">Yêu thích</a>
+          <div onclick="doLogout()" style="padding:10px 16px;font-size:11px;letter-spacing:1.5px;color:#c0392b;cursor:pointer;border-top:1px solid #f0f0f0;" onmouseover="this.style.background='#fef0f0'" onmouseout="this.style.background=''">Đăng xuất</div>
+        </div>
+      </div>
+      <!-- CART -->
+      <div class="nav-icon" onclick="openCart()" title="Giỏ hàng" style="position:relative;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </div>
+      <!-- MOBILE BTN -->
+      <div class="menu-btn" id="menuBtn">☰</div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span id="closeMenu">✕</span>
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="category.html">Category</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <div style="margin-top:20px;padding-top:20px;border-top:1px solid #f0f0f0;">
+    <a href="#" onclick="document.getElementById('mobileMenu').classList.remove('active');openAuth('login')">Đăng nhập</a>
+    <a href="#" onclick="document.getElementById('mobileMenu').classList.remove('active');openAuth('register')">Đăng ký</a>
+  </div>
+</div>
+
+<!-- CART OVERLAY + PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header"><h3>GIỎ HÀNG</h3><span class="cart-close" onclick="closeCart()">✕</span></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><span>🛍️</span><p>Giỏ hàng đang trống</p></div></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal"><span>TỔNG CỘNG</span><span id="cartTotal">0đ</span></div>
+    <button class="cart-checkout" onclick="alert('Chức năng thanh toán sẽ được thêm sau!')">THANH TOÁN</button>
+  </div>
+</div>
+
+<!-- ══ SEARCH OVERLAY ══ -->
+<div id="searchOverlay" style="position:fixed;inset:0;background:#fff;z-index:3500;display:none;flex-direction:column;align-items:center;padding-top:110px;">
+  <span onclick="closeSearch()" style="position:absolute;top:22px;right:28px;font-size:22px;cursor:pointer;color:#888;line-height:1;">✕</span>
+  <div style="width:100%;max-width:580px;padding:0 20px;">
+    <p style="font-size:10px;letter-spacing:4px;color:#bbb;margin-bottom:16px;text-align:center;">TÌM KIẾM SẢN PHẨM</p>
+    <div style="display:flex;align-items:center;border-bottom:2px solid #111;padding-bottom:10px;gap:10px;">
+      <input id="searchInput" type="text" placeholder="Tìm áo, hoodie, jacket, quần..."
+        style="flex:1;border:none;outline:none;font-size:26px;font-family:'Inter',sans-serif;font-weight:300;color:#111;background:transparent;">
+      <button onclick="doSearch()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#111;padding:0;">→</button>
+    </div>
+    <!-- GỢI Ý -->
+    <div style="margin-top:22px;">
+      <p style="font-size:10px;letter-spacing:3px;color:#bbb;margin-bottom:10px;">GỢI Ý</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button onclick="searchBy('black tee')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Black Tee</button>
+        <button onclick="searchBy('hoodie')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Hoodie Zip</button>
+        <button onclick="searchBy('jacket')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Jacket</button>
+        <button onclick="searchBy('quần')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Quần</button>
+        <button onclick="searchBy('cream')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Cream</button>
+        <button onclick="searchBy('tote')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Tote Bag</button>
+      </div>
+    </div>
+    <!-- KẾT QUẢ -->
+    <div id="searchResults" style="display:none;margin-top:20px;"></div>
+  </div>
+</div>
+
+<!-- ══ AUTH MODAL ══ -->
+<div id="authOverlay" onclick="closeAuth(event)" style="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:3500;display:none;align-items:center;justify-content:center;">
+  <div style="background:#fff;width:400px;max-width:94vw;padding:44px 40px;position:relative;animation:fadeUp .25s ease;" onclick="event.stopPropagation()">
+    <span onclick="closeAuth()" style="position:absolute;top:16px;right:20px;font-size:20px;cursor:pointer;color:#888;line-height:1;">✕</span>
+
+    <!-- TABS -->
+    <div style="display:flex;border-bottom:1px solid #eee;margin-bottom:28px;">
+      <button class="auth-tab on" data-tab="login" onclick="switchAuthTab('login')"
+        style="flex:1;padding:11px 0;font-size:11px;letter-spacing:2px;cursor:pointer;color:#111;border-bottom:2px solid #111;margin-bottom:-1px;background:none;border-left:none;border-right:none;border-top:none;font-family:'Inter',sans-serif;">ĐĂNG NHẬP</button>
+      <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')"
+        style="flex:1;padding:11px 0;font-size:11px;letter-spacing:2px;cursor:pointer;color:#aaa;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-left:none;border-right:none;border-top:none;font-family:'Inter',sans-serif;">ĐĂNG KÝ</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-panel on" id="auth-login">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <input id="loginEmail" type="email" placeholder="Email"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'">
+        <input id="loginPass" type="password" placeholder="Mật khẩu"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'"
+          onkeydown="if(event.key==='Enter')doLogin()">
+        <p onclick="alert('Chức năng sẽ được thêm sau!')" style="font-size:11px;color:#888;cursor:pointer;text-align:right;margin:-4px 0;">Quên mật khẩu?</p>
+        <div id="loginMsg" class="auth-msg"></div>
+        <button onclick="doLogin()"
+          style="padding:12px;background:#111;color:#fff;border:none;font-size:11px;letter-spacing:2px;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;"
+          onmouseover="this.style.background='#333'" onmouseout="this.style.background='#111'">ĐĂNG NHẬP</button>
+        <p style="font-size:11px;color:#aaa;text-align:center;margin-top:4px;">
+          Chưa có tài khoản?
+          <span onclick="switchAuthTab('register')" style="color:#111;cursor:pointer;border-bottom:1px solid #111;">Đăng ký ngay</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="auth-panel" id="auth-register" style="display:none;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <input id="regName" type="text" placeholder="Họ và tên"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'">
+        <input id="regEmail" type="email" placeholder="Email"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'">
+        <input id="regPass" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'">
+        <input id="regPass2" type="password" placeholder="Xác nhận mật khẩu"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'"
+          onkeydown="if(event.key==='Enter')doRegister()">
+        <div id="registerMsg" class="auth-msg"></div>
+        <button onclick="doRegister()"
+          style="padding:12px;background:#111;color:#fff;border:none;font-size:11px;letter-spacing:2px;cursor:pointer;font-family:'Inter',sans-serif;"
+          onmouseover="this.style.background='#333'" onmouseout="this.style.background='#111'">TẠO TÀI KHOẢN</button>
+        <p style="font-size:11px;color:#aaa;text-align:center;margin-top:4px;">
+          Đã có tài khoản?
+          <span onclick="switchAuthTab('login')" style="color:#111;cursor:pointer;border-bottom:1px solid #111;">Đăng nhập</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ============================================================ -->
+
+<div class="page-banner">
+  <h1>CONTACT</h1>
+  <p>Liên hệ với chúng tôi</p>
+</div>
+
+<div class="contact-wrap container">
+
+  <div class="contact-info">
+    <h2>THÔNG TIN</h2>
+    <div class="contact-info-item">
+      <label>EMAIL</label>
+      <p>hello@driplab.vn</p>
+    </div>
+    <div class="contact-info-item">
+      <label>PHONE</label>
+      <p>0909 123 456</p>
+    </div>
+    <div class="contact-info-item">
+      <label>ĐỊA CHỈ</label>
+      <p>Ho Chi Minh City, Vietnam</p>
+    </div>
+    <div class="contact-info-item">
+      <label>GIỜ LÀM VIỆC</label>
+      <p>Thứ 2 – Thứ 7: 9:00 – 18:00</p>
+    </div>
+    <div class="social-links">
+      <a href="#">INSTAGRAM</a>
+      <a href="#">FACEBOOK</a>
+      <a href="#">TIKTOK</a>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h2>GỬI TIN NHẮN</h2>
+    <div class="contact" style="max-width:100%;">
+      <input type="text" id="cName" placeholder="Họ và tên">
+      <input type="text" id="cPhone" placeholder="Số điện thoại">
+      <input type="email" id="cEmail" placeholder="Email">
+      <textarea id="cMsg" placeholder="Nội dung tin nhắn..."></textarea>
+      <div class="success-msg" id="successMsg">✓ Tin nhắn đã được gửi! Chúng tôi sẽ liên hệ sớm.</div>
+      <button onclick="sendMsg()">GỬI</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer"><p>© 2026 DRIPLAB Streetwear</p></footer>
+<script src="script.js"></script>
+<script>
+function sendMsg() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  if (!name || !email) { alert('Vui lòng nhập họ tên và email!'); return; }
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('cName').value = '';
+  document.getElementById('cPhone').value = '';
+  document.getElementById('cEmail').value = '';
+  document.getElementById('cMsg').value = '';
+}
+</script>
+</body>
+</html>

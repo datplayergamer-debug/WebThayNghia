@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIPLAB - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cart.css">
+<style>
+
+/* ── REVEAL ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── HERO ── */
+.hero {
+  height: 100vh;
+  background: url("image/1.jpg") center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.52);
+}
+.hero-content { position:relative; z-index:2; color:#fff; }
+.hero-content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 80px;
+  font-weight: 400;
+  letter-spacing: 10px;
+  line-height: 1;
+}
+.hero-content .sub {
+  font-size: 11px;
+  letter-spacing: 5px;
+  opacity: 0.65;
+  margin-top: 14px;
+  text-transform: uppercase;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.45);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 50px;
+  background: rgba(255,255,255,0.3);
+  animation: scrollLine 1.8s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  background: #111;
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+}
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+}
+.marquee-track span {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #666;
+  padding: 0 40px;
+  text-transform: uppercase;
+}
+.marquee-track span.dot {
+  color: #444;
+  padding: 0;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── NEW ARRIVALS ── */
+.section-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #aaa;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 40px;
+}
+
+/* ── SPLIT BANNER (Story) ── */
+.split-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+}
+.split-img {
+  background: #0d0d0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.split-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+}
+.split-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #111 0px,
+      #111 1px,
+      #0a0a0a 1px,
+      #0a0a0a 12px
+    );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.split-text {
+  background: #fff;
+  padding: 70px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.split-text .label { font-size:10px; letter-spacing:4px; color:#bbb; margin-bottom:16px; }
+.split-text h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 22px;
+}
+.split-text p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+
+/* ── LOOKBOOK ── */
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 320px 320px;
+  gap: 4px;
+}
+.lookbook-item {
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.lookbook-item:first-child {
+  grid-row: 1 / 3;
+}
+.lookbook-bg {
+  width: 100%;
+  height: 100%;
+  background: #111;
+  transition: transform 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lookbook-item:hover .lookbook-bg {
+  transform: scale(1.04);
+}
+.lookbook-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.lookbook-item:hover img {
+  transform: scale(1.04);
+}
+.lookbook-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 3px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s;
+}
+.lookbook-item:hover .lookbook-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── FEATURES BAR ── */
+.features-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+.feature-item {
+  padding: 40px 20px;
+  text-align: center;
+  border-right: 1px solid #eee;
+}
+.feature-item:last-child { border-right: none; }
+.feature-icon { font-size: 22px; margin-bottom: 12px; }
+.feature-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.feature-desc { font-size: 12px; color: #999; line-height: 1.6; }
+
+/* ── DARK QUOTE ── */
+.dark-quote {
+  background: #0d0d0d;
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.dark-quote::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.015) 0px,
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 60px
+  );
+}
+.dark-quote blockquote {
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 300;
+  font-style: italic;
+  color: #fff;
+  max-width: 700px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+.dark-quote cite {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #555;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── INSTAGRAM / VISUAL STRIP ── */
+.visual-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  height: 220px;
+}
+.visual-strip-item {
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+.visual-strip-item .vs-bg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+  background: #111;
+}
+.visual-strip-item:hover .vs-bg {
+  transform: scale(1.06);
+}
+.vs-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+.visual-strip-item:hover .vs-overlay { opacity: 1; }
+
+/* ── CONTACT SECTION ── */
+.contact-home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 440px;
+}
+.contact-home-left {
+  background: #111;
+  padding: 70px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.contact-home-left .label { font-size:10px; letter-spacing:4px; color:#555; margin-bottom:16px; }
+.contact-home-left h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+.contact-home-left p { font-size:13px; color:#666; line-height:1.8; }
+.contact-home-right {
+  background: #fafafa;
+  padding: 70px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.contact-home-right input,
+.contact-home-right textarea {
+  padding: 12px 14px;
+  border: 1px solid #e0e0e0;
+  font-size: 13px;
+  font-family: "Inter", sans-serif;
+  background: #fff;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.contact-home-right input:focus,
+.contact-home-right textarea:focus {
+  outline: none;
+  border-color: #111;
+}
+.contact-home-right textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.contact-home-right button {
+  padding: 13px;
+  background: #111;
+  color: #fff;
+  border: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  transition: background 0.2s;
+}
+.contact-home-right button:hover { background: #333; }
+.contact-success {
+  display: none;
+  font-size: 12px;
+  color: #4a7c4a;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 8px;
+  border: 1px solid #c8e6c8;
+  background: #f0f8f0;
+}
+
+/* ── FOOTER ── */
+.footer-full {
+  background: #0d0d0d;
+  padding: 60px 40px 30px;
+  color: #555;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 50px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-brand .logo {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 16px;
+}
+.footer-brand p { font-size: 12px; line-height: 1.8; color: #555; max-width: 240px; }
+.footer-col h4 {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #888;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+.footer-col a {
+  display: block;
+  font-size: 12px;
+  color: #555;
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid #1a1a1a;
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer-social { display: flex; gap: 20px; }
+.footer-social a {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #444;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-social a:hover { color: #fff; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 48px; }
+  .split-banner { grid-template-columns: 1fr; }
+  .split-img { height: 280px; }
+  .split-text { padding: 40px 28px; }
+  .lookbook-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .lookbook-item:first-child { grid-row: auto; }
+  .features-bar { grid-template-columns: 1fr 1fr; }
+  .feature-item:nth-child(2) { border-right: none; }
+  .dark-quote blockquote { font-size: 24px; }
+  .visual-strip { grid-template-columns: repeat(3, 1fr); height: 160px; }
+  .contact-home { grid-template-columns: 1fr; }
+  .contact-home-left, .contact-home-right { padding: 44px 28px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">DRIPLAB</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="category.html">Category</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <!-- SEARCH -->
+      <div class="nav-icon" onclick="openSearch()" title="Tìm kiếm">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <!-- LOGIN -->
+      <div class="nav-icon login-wrap" id="loginWrap" onclick="handleLoginClick()" title="Tài khoản" style="position:relative;">
+        <span id="loginIconInner">🔑</span>
+        <span id="loginDot" style="display:none;position:absolute;top:-3px;right:-3px;width:7px;height:7px;background:#2d5a3d;border-radius:50%;"></span>
+        <!-- USER DROPDOWN -->
+        <div id="userMenu" style="display:none;position:absolute;top:calc(100% + 10px);right:0;background:#fff;border:1px solid #eee;min-width:180px;z-index:3000;box-shadow:0 8px 24px rgba(0,0,0,.08);">
+          <div id="userMenuHeader" style="padding:14px 16px;border-bottom:1px solid #f0f0f0;font-size:12px;color:#333;font-weight:500;">Tài khoản</div>
+          <a href="#" style="display:block;padding:10px 16px;font-size:11px;letter-spacing:1.5px;color:#555;text-decoration:none;" onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background=''">Đơn hàng của tôi</a>
+          <a href="#" style="display:block;padding:10px 16px;font-size:11px;letter-spacing:1.5px;color:#555;text-decoration:none;" onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background=''">Yêu thích</a>
+          <div onclick="doLogout()" style="padding:10px 16px;font-size:11px;letter-spacing:1.5px;color:#c0392b;cursor:pointer;border-top:1px solid #f0f0f0;" onmouseover="this.style.background='#fef0f0'" onmouseout="this.style.background=''">Đăng xuất</div>
+        </div>
+      </div>
+      <!-- CART -->
+      <div class="nav-icon" onclick="openCart()" title="Giỏ hàng" style="position:relative;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </div>
+      <!-- MOBILE BTN -->
+      <div class="menu-btn" id="menuBtn">☰</div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span id="closeMenu">✕</span>
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="category.html">Category</a>
+  <a href="blog.html">Blog</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <div style="margin-top:20px;padding-top:20px;border-top:1px solid #f0f0f0;">
+    <a href="#" onclick="document.getElementById('mobileMenu').classList.remove('active');openAuth('login')">Đăng nhập</a>
+    <a href="#" onclick="document.getElementById('mobileMenu').classList.remove('active');openAuth('register')">Đăng ký</a>
+  </div>  
+</div>
+
+<!-- CART OVERLAY + PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header"><h3>GIỎ HÀNG</h3><span class="cart-close" onclick="closeCart()">✕</span></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><span>🛍️</span><p>Giỏ hàng đang trống</p></div></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal"><span>TỔNG CỘNG</span><span id="cartTotal">0đ</span></div>
+    <button class="cart-checkout" onclick="alert('Chức năng thanh toán sẽ được thêm sau!')">THANH TOÁN</button>
+  </div>
+</div>
+
+<!-- ══ SEARCH OVERLAY ══ -->
+<div id="searchOverlay" style="position:fixed;inset:0;background:#fff;z-index:3500;display:none;flex-direction:column;align-items:center;padding-top:110px;">
+  <span onclick="closeSearch()" style="position:absolute;top:22px;right:28px;font-size:22px;cursor:pointer;color:#888;line-height:1;">✕</span>
+  <div style="width:100%;max-width:580px;padding:0 20px;">
+    <p style="font-size:10px;letter-spacing:4px;color:#bbb;margin-bottom:16px;text-align:center;">TÌM KIẾM SẢN PHẨM</p>
+    <div style="display:flex;align-items:center;border-bottom:2px solid #111;padding-bottom:10px;gap:10px;">
+      <input id="searchInput" type="text" placeholder="Tìm áo, hoodie, jacket, quần..."
+        style="flex:1;border:none;outline:none;font-size:26px;font-family:'Inter',sans-serif;font-weight:300;color:#111;background:transparent;">
+      <button onclick="doSearch()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#111;padding:0;">→</button>
+    </div>
+    <!-- GỢI Ý -->
+    <div style="margin-top:22px;">
+      <p style="font-size:10px;letter-spacing:3px;color:#bbb;margin-bottom:10px;">GỢI Ý</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button onclick="searchBy('black tee')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Black Tee</button>
+        <button onclick="searchBy('hoodie')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Hoodie Zip</button>
+        <button onclick="searchBy('jacket')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Jacket</button>
+        <button onclick="searchBy('quần')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Quần</button>
+        <button onclick="searchBy('cream')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Cream</button>
+        <button onclick="searchBy('tote')" style="padding:6px 16px;border:1px solid #ddd;background:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;color:#555;font-family:'Inter',sans-serif;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#ddd';this.style.color='#555'">Tote Bag</button>
+      </div>
+    </div>
+    <!-- KẾT QUẢ -->
+    <div id="searchResults" style="display:none;margin-top:20px;"></div>
+  </div>
+</div>
+
+<!-- ══ AUTH MODAL ══ -->
+<div id="authOverlay" onclick="closeAuth(event)" style="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:3500;display:none;align-items:center;justify-content:center;">
+  <div style="background:#fff;width:400px;max-width:94vw;padding:44px 40px;position:relative;animation:fadeUp .25s ease;" onclick="event.stopPropagation()">
+    <span onclick="closeAuth()" style="position:absolute;top:16px;right:20px;font-size:20px;cursor:pointer;color:#888;line-height:1;">✕</span>
+
+    <!-- TABS -->
+    <div style="display:flex;border-bottom:1px solid #eee;margin-bottom:28px;">
+      <button class="auth-tab on" data-tab="login" onclick="switchAuthTab('login')"
+        style="flex:1;padding:11px 0;font-size:11px;letter-spacing:2px;cursor:pointer;color:#111;border-bottom:2px solid #111;margin-bottom:-1px;background:none;border-left:none;border-right:none;border-top:none;font-family:'Inter',sans-serif;">ĐĂNG NHẬP</button>
+      <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')"
+        style="flex:1;padding:11px 0;font-size:11px;letter-spacing:2px;cursor:pointer;color:#aaa;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-left:none;border-right:none;border-top:none;font-family:'Inter',sans-serif;">ĐĂNG KÝ</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-panel on" id="auth-login">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <input id="loginEmail" type="email" placeholder="Email"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'">
+        <input id="loginPass" type="password" placeholder="Mật khẩu"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'"
+          onkeydown="if(event.key==='Enter')doLogin()">
+        <p onclick="alert('Chức năng sẽ được thêm sau!')" style="font-size:11px;color:#888;cursor:pointer;text-align:right;margin:-4px 0;">Quên mật khẩu?</p>
+        <div id="loginMsg" class="auth-msg"></div>
+        <button onclick="doLogin()"
+          style="padding:12px;background:#111;color:#fff;border:none;font-size:11px;letter-spacing:2px;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;"
+          onmouseover="this.style.background='#333'" onmouseout="this.style.background='#111'">ĐĂNG NHẬP</button>
+        <p style="font-size:11px;color:#aaa;text-align:center;margin-top:4px;">
+          Chưa có tài khoản?
+          <span onclick="switchAuthTab('register')" style="color:#111;cursor:pointer;border-bottom:1px solid #111;">Đăng ký ngay</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="auth-panel" id="auth-register" style="display:none;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <input id="regName" type="text" placeholder="Họ và tên"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'">
+        <input id="regEmail" type="email" placeholder="Email"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'">
+        <input id="regPass" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'">
+        <input id="regPass2" type="password" placeholder="Xác nhận mật khẩu"
+          style="padding:11px 13px;border:1px solid #e0e0e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;"
+          onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='#e0e0e0'"
+          onkeydown="if(event.key==='Enter')doRegister()">
+        <div id="registerMsg" class="auth-msg"></div>
+        <button onclick="doRegister()"
+          style="padding:12px;background:#111;color:#fff;border:none;font-size:11px;letter-spacing:2px;cursor:pointer;font-family:'Inter',sans-serif;"
+          onmouseover="this.style.background='#333'" onmouseout="this.style.background='#111'">TẠO TÀI KHOẢN</button>
+        <p style="font-size:11px;color:#aaa;text-align:center;margin-top:4px;">
+          Đã có tài khoản?
+          <span onclick="switchAuthTab('login')" style="color:#111;cursor:pointer;border-bottom:1px solid #111;">Đăng nhập</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ============================================================ -->
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-content reveal">
+    <p class="sub">SS 2026 Collection</p>
+    <h1>DRIPLAB</h1>
+    <p class="sub" style="margin-top:18px;">Minimal streetwear for modern lifestyle</p>
+    <a href="shop.html" class="btn" style="margin-top:28px;">Shop now</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Free shipping trên 500k</span><span class="dot">·</span>
+    <span>New arrivals every week</span><span class="dot">·</span>
+    <span>Premium quality cotton</span><span class="dot">·</span>
+    <span>Minimal streetwear</span><span class="dot">·</span>
+    <span>SS 2026 Collection</span><span class="dot">·</span>
+    <span>Free shipping trên 500k</span><span class="dot">·</span>
+    <span>New arrivals every week</span><span class="dot">·</span>
+    <span>Premium quality cotton</span><span class="dot">·</span>
+    <span>Minimal streetwear</span><span class="dot">·</span>
+    <span>SS 2026 Collection</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ═══ NEW ARRIVALS ═══ -->
+<section class="section reveal">
+  <p class="section-label">Mới nhất</p>
+  <h2 class="section-title">New Arrivals</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="image/black.webp" alt="Black Tee">
+      <h3>Black Tee</h3><p>199.000đ</p>
+      <button class="btn-add-cart" onclick="addToCart('Black Tee',199000,'image/vn-11134207-7qukw-lg9k79viu86v8c@resize_w900_nl.webp',this)">Thêm vào giỏ</button>
+    </div>
+    <div class="card">
+      <img src="image/white.png" alt="White Tee">
+      <h3>White Tee</h3><p>199.000đ</p>
+      <button class="btn-add-cart" onclick="addToCart('White Tee',199000,'image/vn-11134207-7qukw-lg3xv4rhl3p350_resize_w900_nl-removebg-preview (1).png',this)">Thêm vào giỏ</button>
+    </div>
+    <div class="card">
+      <img src="image/brown.webp" alt="Brown Tee">
+      <h3>Brown Tee</h3><p>199.000đ</p>
+      <button class="btn-add-cart" onclick="addToCart('Brown Tee',199000,'image/vn-11134207-7qukw-lg3xv4rhgvzr68@resize_w900_nl.webp',this)">Thêm vào giỏ</button>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;">
+    <a href="shop.html" class="btn" style="border-color:#111;color:#111;">Xem tất cả sản phẩm</a>
+  </div>
+</section>
+
+<!-- ═══ BRAND STORY SPLIT ═══ -->
+<div class="split-banner reveal">
+  <div class="split-img">
+    <img src="image/photo-1600783356007-45b9c7b4eebe.jpg" alt="Brand Story" style="width:100%;height:100%;object-fit:cover;display:block;">
+  </div>
+  <div class="split-text">
+    <p class="label">Câu chuyện</p>
+    <h2>Ít hơn.<br>Tốt hơn.</h2>
+    <p>DRIPLAB ra đời từ niềm tin rằng quần áo tốt không cần phức tạp. Mỗi sản phẩm được thiết kế với sự tối giản là trung tâm.</p>
+    <p>Chất liệu premium, form dáng đúng, màu sắc đúng chỗ. Không hơn, không kém.</p>
+    <a href="about.html" class="btn" style="border-color:#111;color:#111;align-self:flex-start;margin-top:10px;">Về chúng tôi</a>
+  </div>
+</div>
+
+<!-- ═══ DARK QUOTE ═══ -->
+<div class="dark-quote reveal">
+  <blockquote>"Mặc ít hơn, nghĩ nhiều hơn về chất lượng."</blockquote>
+  <cite>— DRIPLAB MANIFESTO, 2022</cite>
+</div>
+
+<!-- ═══ LOOKBOOK ═══ -->
+<section style="padding:80px 0 0;" class="reveal">
+  <div class="container" style="text-align:center;margin-bottom:36px;">
+    <p class="section-label">Lookbook</p>
+    <h2 class="section-title">SS 2026</h2>
+  </div>
+  <div class="lookbook-grid">
+    <div class="lookbook-item">
+      <img src="image/lookbook2.jpg" alt="Look 01" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+      <div class="lookbook-label">LOOK 01 — STREET</div>
+    </div>
+    <div class="lookbook-item">
+      <img src="image/TotebagS_a8277c3c-97bd-4cd9-a8d5-0cc0a35434f4.webp" alt="Look 02" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+      <div class="lookbook-label">LOOK 02 — ALL BLACK</div>
+    </div>
+    <div class="lookbook-item">
+      <img src="image/lookbookend.webp" alt="Look 03" style="width:100%;height:100%;object-fit:cover;">
+      <div class="lookbook-label">LOOK 03 — FLAT LAY</div>
+    </div>
+    <div class="lookbook-item">
+      <img src="image/vn-11134207-820l4-mhd2eobh613dfb.webp" alt="Look 04" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+      <div class="lookbook-label">LOOK 04 — JACKET BOXY</div>
+    </div>
+    <div class="lookbook-item">
+      <img src="image/lookbook1.webp" alt="Look 05" style="width:100%;height:100%;object-fit:cover;object-position:center bottom;">
+      <div class="lookbook-label">LOOK 05 — MINIMAL</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<div class="features-bar reveal" style="margin-top:80px;">
+  <div class="feature-item">
+    <div class="feature-icon">✦</div>
+    <p class="feature-title">Premium Cotton</p>
+    <p class="feature-desc">Chất liệu cotton 100% cao cấp, thoáng mát, bền bỉ</p>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">◈</div>
+    <p class="feature-title">Free Shipping</p>
+    <p class="feature-desc">Miễn phí vận chuyển cho đơn hàng từ 500.000đ</p>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">◇</div>
+    <p class="feature-title">Easy Return</p>
+    <p class="feature-desc">Đổi trả trong vòng 7 ngày nếu không hài lòng</p>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">⊕</div>
+    <p class="feature-title">Local Brand</p>
+    <p class="feature-desc">Thương hiệu Việt Nam, sản xuất tại Việt Nam</p>
+  </div>
+</div>
+
+<!-- ═══ VISUAL STRIP ═══ -->
+<div class="visual-strip reveal" style="margin-top:80px;">
+  <div class="visual-strip-item">
+    <img src="image/pexels-alleksana-4271568.jpg" class="vs-bg" style="width:100%;height:100%;object-fit:cover;">
+    <div class="vs-overlay">@driplab</div>
+  </div>
+  <div class="visual-strip-item">
+    <img src="image/photo-1600783356007-45b9c7b4eebe.jpg" class="vs-bg" style="width:100%;height:100%;object-fit:cover;">
+    <div class="vs-overlay">@driplab</div>
+  </div>
+  <div class="visual-strip-item">
+    <img src="image/premium_photo-1680204967350-c03cc5394317.jpg" class="vs-bg" style="width:100%;height:100%;object-fit:cover;object-position:center bottom;">
+    <div class="vs-overlay">@driplab</div>
+  </div>
+  <div class="visual-strip-item">
+    <img src="image/premium_photo-1672330528120-3add15336864.jpg" class="vs-bg" style="width:100%;height:100%;object-fit:cover;">
+    <div class="vs-overlay">@driplab</div>
+  </div>
+  <div class="visual-strip-item">
+    <img src="image/premium_photo-1673548917487-b2327e3e382c.jpg" class="vs-bg" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+    <div class="vs-overlay">@driplab</div>
+  </div>
+</div>
+<div style="text-align:center;padding:16px 0 60px;font-size:10px;letter-spacing:3px;color:#bbb;">
+  FOLLOW US @DRIPLAB.VN
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="contact-home reveal">
+  <div class="contact-home-left">
+    <p class="label">Liên hệ</p>
+    <h2>Hãy nói<br>chuyện với<br>chúng tôi.</h2>
+    <p style="margin-top:14px;">Có câu hỏi về sản phẩm? Muốn hợp tác? Hay chỉ muốn nói chào? Chúng tôi luôn sẵn sàng.</p>
+    <p style="margin-top:20px;font-size:12px;">hello@driplab.vn</p>
+    <p style="font-size:12px;">0909 123 456</p>
+  </div>
+  <div class="contact-home-right">
+    <input type="text" id="hName" placeholder="Họ và tên">
+    <input type="email" id="hEmail" placeholder="Email">
+    <input type="text" id="hPhone" placeholder="Số điện thoại">
+    <textarea id="hMsg" placeholder="Nội dung tin nhắn..."></textarea>
+    <div class="contact-success" id="hSuccess">✓ Đã gửi! Chúng tôi sẽ liên hệ sớm.</div>
+    <button onclick="sendHome()">GỬI TIN NHẮN</button>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer-full">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">DRIPLAB</span>
+      <p>Minimal streetwear cho lối sống hiện đại. Chất lượng tối đa, thiết kế tối giản.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="shop.html">New Arrivals</a>
+      <a href="category.html">Tee</a>
+      <a href="category.html">Hoodie</a>
+      <a href="category.html">Jacket</a>
+      <a href="category.html">Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Thông tin</h4>
+      <a href="about.html">About Us</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ trợ</h4>
+      <a href="#">Chính sách đổi trả</a>
+      <a href="#">Hướng dẫn size</a>
+      <a href="#">Theo dõi đơn hàng</a>
+      <a href="#">FAQ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DRIPLAB Streetwear. All rights reserved.</span>
+    <div class="footer-social">
+      <a href="#">INSTAGRAM</a>
+      <a href="#">FACEBOOK</a>
+      <a href="#">TIKTOK</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('visible');
+      observer.unobserve(el.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Contact form
+function sendHome() {
+  const name = document.getElementById('hName').value.trim();
+  const email = document.getElementById('hEmail').value.trim();
+  if (!name || !email) { alert('Vui lòng nhập họ tên và email!'); return; }
+  document.getElementById('hSuccess').style.display = 'block';
+  ['hName','hEmail','hPhone','hMsg'].forEach(id => document.getElementById(id).value = '');
+}
+</script>
+</body>
+</html>
